@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/struct.proto";
+
+package integration;
+
+service JobService {
+  rpc getJobs(google.protobuf.Empty) returns (JobsResponse) {}
+}
+
+message JobResponse {
+  string id = 1;
+  google.protobuf.Struct data = 2;
+  string status = 3;
+  int32 progress = 4;
+  int32 attemptsMade = 5;
+  string failedReason = 6;
+  string timestamp = 7;
+}
+
+message JobsResponse {
+  repeated JobResponse jobs = 1;
+}
